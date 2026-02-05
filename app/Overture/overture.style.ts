@@ -6,6 +6,9 @@ export const OvertureWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
+  h1 {
+    color: #204d85;
+  }
 `;
 export const FilterButtonWrapper = styled.div`
   display: flex;

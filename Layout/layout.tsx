@@ -12,7 +12,7 @@ const LayoutPage: FC<MainLayoutProps> = (props) => {
   return (
     <LayoutWrapper isHome={isHome}>
       <NavbarPage isHome={isHome} />
-      {props.children}
+      <div className="container">{props.children}</div>
       <FooterPage isHome={isHome} />
     </LayoutWrapper>
   );

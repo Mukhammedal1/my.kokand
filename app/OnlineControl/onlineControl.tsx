@@ -80,151 +80,147 @@ const OnlineControlPage = () => {
         text: ProblemNameAndText.split("|")[1],
       }),
     );
-    router.push("/online-control/create-application")
+    router.push("/online-control/create-application");
   };
 
   return (
     <>
-      <div className="container">
-        <OnlineControlWrapper>
-          <HeaderWrapper>
-            <TextWrapper>
-              <TitleLogoWrapper>
-                <h1>Online Nazorat qanday ishlaydi?</h1>
-              </TitleLogoWrapper>
-              <TextLogoWrapper>
-                <img src="on1.png" alt="" />
-                <p>
-                  Viloyatimiz hayotini yaxshilashga o'z hissangizni qo'shing
-                </p>
-              </TextLogoWrapper>
-              <TextLogoWrapper>
-                <img src="on2.png" alt="" />
-                <p>
-                  Muammolar haqida xabar bering va ularni tuzatish jarayonini
-                  kuzatib boring
-                </p>
-              </TextLogoWrapper>
-              <TextLogoWrapper>
-                <img src="on3.png" alt="" />
-                <p>So'rovnomalarda va so'rovlarda qatnashing</p>
-              </TextLogoWrapper>
-            </TextWrapper>
-            <ImgWrapper>
-              {started ? (
-                <button onClick={handleClickX} className="xbutton">
-                  <FaX color="#204d85" />
-                </button>
-              ) : null}
-              <video
-                ref={videoRef}
-                controls={started}
-                className={started ? "video-show" : "video-hide"}
-              >
-                <source src="/video.mp4" type="video/mp4" />
-              </video>
+      <OnlineControlWrapper>
+        <HeaderWrapper>
+          <TextWrapper>
+            <TitleLogoWrapper>
+              <h1>Online Nazorat qanday ishlaydi?</h1>
+            </TitleLogoWrapper>
+            <TextLogoWrapper>
+              <img src="on1.png" alt="" />
+              <p>Viloyatimiz hayotini yaxshilashga o'z hissangizni qo'shing</p>
+            </TextLogoWrapper>
+            <TextLogoWrapper>
+              <img src="on2.png" alt="" />
+              <p>
+                Muammolar haqida xabar bering va ularni tuzatish jarayonini
+                kuzatib boring
+              </p>
+            </TextLogoWrapper>
+            <TextLogoWrapper>
+              <img src="on3.png" alt="" />
+              <p>So'rovnomalarda va so'rovlarda qatnashing</p>
+            </TextLogoWrapper>
+          </TextWrapper>
+          <ImgWrapper>
+            {started ? (
+              <button onClick={handleClickX} className="xbutton">
+                <FaX color="#204d85" />
+              </button>
+            ) : null}
+            <video
+              ref={videoRef}
+              controls={started}
+              className={started ? "video-show" : "video-hide"}
+            >
+              <source src="/video.mp4" type="video/mp4" />
+            </video>
 
-              {!started && (
-                <div className="video-overlay" onClick={handlePlay}>
-                  <img src="/videoRasm.png" alt="" />
-                  <button className="play-btn">
-                    <FaPlay />
-                  </button>
-                </div>
-              )}
-            </ImgWrapper>
-          </HeaderWrapper>
-          <ProblemTitleWrapper>
-            <img src="soroq.png" alt="" />
-            <h1>Muammoni tanlang</h1>
-          </ProblemTitleWrapper>
-          <Swiper
-            modules={[Navigation]}
-            navigation={{
-              prevEl: ".custom-prev",
-              nextEl: ".custom-next",
-            }}
-            loop={false}
-            slidesPerView={5}
-            style={{ width: "100%", borderRadius: "15px", marginTop: "20px" }}
-          >
-            <div className="custom-prev">
-              <FiChevronLeft />
-            </div>
-            <div className="custom-next">
-              <FiChevronRight />
-            </div>
-            {problems.map((problem) => {
-              return (
-                <SwiperSlide key={problem.id}>
-                  <SlideWrapper
-                    $active={problem.id === selectedId}
+            {!started && (
+              <div className="video-overlay" onClick={handlePlay}>
+                <img src="/videoRasm.png" alt="" />
+                <button className="play-btn">
+                  <FaPlay />
+                </button>
+              </div>
+            )}
+          </ImgWrapper>
+        </HeaderWrapper>
+        <ProblemTitleWrapper>
+          <img src="soroq.png" alt="" />
+          <h1>Muammoni tanlang</h1>
+        </ProblemTitleWrapper>
+        <Swiper
+          modules={[Navigation]}
+          navigation={{
+            prevEl: ".custom-prev",
+            nextEl: ".custom-next",
+          }}
+          loop={false}
+          slidesPerView={5}
+          style={{ width: "100%", borderRadius: "15px", marginTop: "20px" }}
+        >
+          <div className="custom-prev">
+            <FiChevronLeft />
+          </div>
+          <div className="custom-next">
+            <FiChevronRight />
+          </div>
+          {problems.map((problem) => {
+            return (
+              <SwiperSlide key={problem.id}>
+                <SlideWrapper
+                  $active={problem.id === selectedId}
+                  onClick={() => {
+                    handleID(Number(problem.id));
+                  }}
+                >
+                  <div className="img">
+                    <img src={problem.image} alt="" />
+                  </div>
+                  <p>{problem.name}</p>
+                </SlideWrapper>
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
+        <ReasonsWrapper>
+          <ReasonTextWrapper>
+            <h2>{problems.find((p) => p.id === selectedId)?.name}</h2>
+            <TextsWrapper>
+              {problems
+                .find((p) => p.id === selectedId)
+                ?.reasons?.map((reason, i) => (
+                  <p
                     onClick={() => {
-                      handleID(Number(problem.id));
+                      handleOferta(reason);
                     }}
+                    key={i}
                   >
-                    <div className="img">
-                      <img src={problem.image} alt="" />
-                    </div>
-                    <p>{problem.name}</p>
-                  </SlideWrapper>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-          <ReasonsWrapper>
-            <ReasonTextWrapper>
-              <h2>{problems.find((p) => p.id === selectedId)?.name}</h2>
-              <TextsWrapper>
-                {problems
-                  .find((p) => p.id === selectedId)
-                  ?.reasons?.map((reason, i) => (
-                    <p
-                      onClick={() => {
-                        handleOferta(reason);
-                      }}
-                      key={i}
-                    >
-                      {reason}
-                    </p>
-                  ))}
-              </TextsWrapper>
-              {isOpen ? (
-                <ModalOverlay>
-                  <OfertaWrapper>
-                    <FiX
-                      onClick={handleOfertaX}
-                      style={{
-                        position: "absolute",
-                        top: "10px",
-                        right: "10px",
-                        cursor: "pointer",
-                      }}
+                    {reason}
+                  </p>
+                ))}
+            </TextsWrapper>
+            {isOpen ? (
+              <ModalOverlay>
+                <OfertaWrapper>
+                  <FiX
+                    onClick={handleOfertaX}
+                    style={{
+                      position: "absolute",
+                      top: "10px",
+                      right: "10px",
+                      cursor: "pointer",
+                    }}
+                  />
+                  <span>Oferta shartlari</span>
+                  <p className="oferta">{ofertaText}</p>
+                  <CheckWrapper>
+                    <input
+                      type="checkbox"
+                      checked={isAccepted}
+                      onChange={(e) => setIsAccepted(e.target.checked)}
                     />
-                    <span>Oferta shartlari</span>
-                    <p className="oferta">{ofertaText}</p>
-                    <CheckWrapper>
-                      <input
-                        type="checkbox"
-                        checked={isAccepted}
-                        onChange={(e) => setIsAccepted(e.target.checked)}
-                      />
-                      <p>Yuqoridagilar bilan tanishib chiqdim!</p>
-                    </CheckWrapper>
-                    <button onClick={handleClickNext} disabled={!isAccepted}>
-                      Keyingisi
-                    </button>
-                  </OfertaWrapper>
-                </ModalOverlay>
-              ) : null}
-            </ReasonTextWrapper>
-            <img
-              src={problems.find((p) => p.id === selectedId)?.reason_image}
-              alt=""
-            />
-          </ReasonsWrapper>
-        </OnlineControlWrapper>
-      </div>
+                    <p>Yuqoridagilar bilan tanishib chiqdim!</p>
+                  </CheckWrapper>
+                  <button onClick={handleClickNext} disabled={!isAccepted}>
+                    Keyingisi
+                  </button>
+                </OfertaWrapper>
+              </ModalOverlay>
+            ) : null}
+          </ReasonTextWrapper>
+          <img
+            src={problems.find((p) => p.id === selectedId)?.reason_image}
+            alt=""
+          />
+        </ReasonsWrapper>
+      </OnlineControlWrapper>
       <StatistikWrapper>
         <NumberTextWrapper>
           <img src="muammo.png" alt="" />

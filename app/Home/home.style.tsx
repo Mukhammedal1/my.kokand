@@ -16,18 +16,17 @@ export const HomePageWrapper = styled.div`
   margin: 0 auto;
 `;
 export const HeaderWrapper = styled.div`
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* padding: 15px 0px; */
   animation: ${fromRight} 0.8s ease-out forwards;
+  margin: 10px 0;
 `;
 export const TextWrapper = styled.div`
   width: 45%;
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
-  /* min-height: 300px; */
   gap: 25px;
   h1 {
     color: white;
@@ -40,6 +39,9 @@ export const TextWrapper = styled.div`
     font-size: 45px;
     color: #d9e0fd;
     font-weight: 800;
+  }
+  @media (max-width: 576px) {
+    width: 100%;
   }
 `;
 export const ButtonWrapper = styled.div`
@@ -55,8 +57,21 @@ export const LeftButton = styled.div`
   padding: 12px 16px;
   border-radius: 10px;
   border: none;
-  background-color: lightgreen;
+  background-color: #00aeff;
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  &:hover {
+    background-color: #113494;
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+  }
+  &:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  }
   p {
     font-size: 20px;
     font-weight: 600;
@@ -72,6 +87,19 @@ export const RightButton = styled.div`
   border: none;
   background-color: #00aeff;
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  &:hover {
+    background-color: #113494;
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+  }
+  &:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  }
   p {
     font-size: 20px;
     font-weight: 600;
@@ -80,20 +108,21 @@ export const RightButton = styled.div`
 
 export const SectionWrapper = styled.div`
   width: 100%;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
   margin-top: 25px;
+
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 export const OneSectionWrapper = styled.div`
-  width: 24%;
   height: 260px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
-  gap: 20px;
   border: 1px solid white;
   border-radius: 10px;
   background-color: rgba(173, 216, 230, 0.3);
@@ -102,8 +131,6 @@ export const OneSectionWrapper = styled.div`
   transition: all 0.3s ease;
   &:hover {
     transform: scale(1.07);
-    /* transform: rotate(10deg); */
-    /* transform: translateY(-50%); */
   }
   p {
     color: white;
@@ -113,6 +140,19 @@ export const OneSectionWrapper = styled.div`
     width: 55%;
     border-radius: 50%;
     object-fit: contain;
+  }
+  @media (max-width: 576px) {
+    width: 100%;
+    height: 200px;
+    p {
+      font-size: 18px;
+    }
+    img {
+      width: 60%;
+      height: 70%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
   }
 `;
 export const TitleLogoWrapper = styled.div`
@@ -137,16 +177,12 @@ export const ImgWrapper = styled.div`
   width: 50%;
   padding: 25px;
   img {
-    width: 500px;
-    height: 400px;
+    width: 100%;
+    height: 350px;
     object-fit: cover;
   }
-  @media (max-width: 768px) {
-    img {
-      width: 500px;
-      height: 400px;
-      object-fit: cover;
-    }
+  @media (max-width: 576px) {
+    display: none;
   }
 `;
 export const TashabbusWrapper = styled.div`

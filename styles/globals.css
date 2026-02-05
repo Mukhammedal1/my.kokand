@@ -4,14 +4,20 @@
   padding: 0;
 }
 
+img{
+  margin: 0;
+  padding: 0;
+}
+
 .container {
   max-width: 1414px;
   margin: 0 auto;
   width: 100%;
   font-family: "Times New Roman", Times, serif;
-  /* overflow-x: hidden; */
-  /* background-color: #f5f7fa; */
+  background: transparent;
 }
+
+
 
 ::-webkit-scrollbar {
   width: 5px;

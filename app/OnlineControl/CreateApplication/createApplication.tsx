@@ -83,127 +83,130 @@ const CreateApplicationPage = () => {
     }
   }, []);
   return (
-    <div className="container">
-      <CreateApplicationWrapper>
-        <TitleWrapper>
-          <h1>Muammo haqida xabar berish</h1>
-          <FiX onClick={handleClickCancel} color="black" size={25} style={{cursor:"pointer"}} />
-        </TitleWrapper>
-        <UrlAndXWrapper>
-          <UrlWrapper>
-            <FiHome color="gray" size={22} />
-            <FiChevronRight color="gray" size={16} />
-            <p>{problemName}</p>
-            <FiChevronRight color="gray" size={16} />
-            <p>{problemText}</p>
-          </UrlWrapper>
-        </UrlAndXWrapper>
-        <TextImgWrapper>
-          <TextWrapper>
-            <TextInputWrapper>
-              <p>
-                Xaritada belgilash{" "}
-                <FaAsterisk
-                  color="red"
-                  size={8}
-                  style={{ verticalAlign: "super" }}
-                />
-              </p>
-              <input type="text" placeholder="" />
-            </TextInputWrapper>
-            <TextInputWrapper>
-              <p>
-                Manzil{" "}
-                <FaAsterisk
-                  color="red"
-                  size={8}
-                  style={{ verticalAlign: "super" }}
-                />
-              </p>
-              <input type="text" placeholder="Manzil..." />
-            </TextInputWrapper>
-            <TextInputWrapper>
-              <p>
-                Muammoning tavsifi{" "}
-                <FaAsterisk
-                  color="red"
-                  size={8}
-                  style={{ verticalAlign: "super" }}
-                />
-              </p>
-              <textarea placeholder="Tavsif..." />
-            </TextInputWrapper>
-          </TextWrapper>
-          <ImagesWrapper>
+    <CreateApplicationWrapper>
+      <TitleWrapper>
+        <h1>Muammo haqida xabar berish</h1>
+        <FiX
+          onClick={handleClickCancel}
+          color="black"
+          size={25}
+          style={{ cursor: "pointer" }}
+        />
+      </TitleWrapper>
+      <UrlAndXWrapper>
+        <UrlWrapper>
+          <FiHome color="gray" size={22} />
+          <FiChevronRight color="gray" size={16} />
+          <p>{problemName}</p>
+          <FiChevronRight color="gray" size={16} />
+          <p>{problemText}</p>
+        </UrlWrapper>
+      </UrlAndXWrapper>
+      <TextImgWrapper>
+        <TextWrapper>
+          <TextInputWrapper>
             <p>
-              Surat yuklash (.jpg, .png, .jpeg){" "}
+              Xaritada belgilash{" "}
               <FaAsterisk
                 color="red"
                 size={8}
                 style={{ verticalAlign: "super" }}
               />
             </p>
-            <ImgCardAndOneCardWrapper>
-              <ImgCardsWrapper>
-                {[0, 1, 2, 3].map((i) => (
-                  <ImgCard key={i}>
-                    {!images[i] ? (
-                      <label
-                        htmlFor={`upload-${i}`}
-                        style={{ cursor: "pointer" }}
-                      >
-                        <img src="/plusimg.svg" alt="Upload" />
-                      </label>
-                    ) : (
-                      <img src={images[i]!.url} alt="Upload" />
-                    )}
-
-                    {images[i] && <span>{images[i]!.name}</span>}
-
-                    {images[i] && (
-                      <FiX
-                        onClick={() => removeImage(i)}
-                        size={20}
-                        color="red"
-                        style={{ cursor: "pointer" }}
-                      />
-                    )}
-
-                    <input
-                      ref={(el) => {
-                        fileInputRefs.current[i] = el;
-                      }}
-                      id={`upload-${i}`}
-                      type="file"
-                      accept="image/*"
-                      hidden
-                      onChange={(e) => handleChange(e, i)}
-                    />
-                  </ImgCard>
-                ))}
-              </ImgCardsWrapper>
-
-              <OneImgCard>
-                {lastImage ? <img src={lastImage} alt="" /> : null}
-              </OneImgCard>
-            </ImgCardAndOneCardWrapper>
-          </ImagesWrapper>
-        </TextImgWrapper>
-        <CheckButtonWrapper>
-          <CheckInputWrapper>
-            <input type="checkbox" />
+            <input type="text" placeholder="" />
+          </TextInputWrapper>
+          <TextInputWrapper>
             <p>
-              Men tomonimdan yuborilgan malumot saytda ko'rsatilishiga roziman
+              Manzil{" "}
+              <FaAsterisk
+                color="red"
+                size={8}
+                style={{ verticalAlign: "super" }}
+              />
             </p>
-          </CheckInputWrapper>
-          <CheckInputWrapper>
-            <input type="checkbox" />
-            <p>Foydalanish shartlari bilan tanishdim</p>
-          </CheckInputWrapper>
-          <button onClick={handleClickSubmit}>Yuborish</button>
-        </CheckButtonWrapper>
-      </CreateApplicationWrapper>
-    </div>
+            <input type="text" placeholder="Manzil..." />
+          </TextInputWrapper>
+          <TextInputWrapper>
+            <p>
+              Muammoning tavsifi{" "}
+              <FaAsterisk
+                color="red"
+                size={8}
+                style={{ verticalAlign: "super" }}
+              />
+            </p>
+            <textarea placeholder="Tavsif..." />
+          </TextInputWrapper>
+        </TextWrapper>
+        <ImagesWrapper>
+          <p>
+            Surat yuklash (.jpg, .png, .jpeg){" "}
+            <FaAsterisk
+              color="red"
+              size={8}
+              style={{ verticalAlign: "super" }}
+            />
+          </p>
+          <ImgCardAndOneCardWrapper>
+            <ImgCardsWrapper>
+              {[0, 1, 2, 3].map((i) => (
+                <ImgCard key={i}>
+                  {!images[i] ? (
+                    <label
+                      htmlFor={`upload-${i}`}
+                      style={{ cursor: "pointer" }}
+                    >
+                      <img src="/plusimg.svg" alt="Upload" />
+                    </label>
+                  ) : (
+                    <img src={images[i]!.url} alt="Upload" />
+                  )}
+
+                  {images[i] && <span>{images[i]!.name}</span>}
+
+                  {images[i] && (
+                    <FiX
+                      onClick={() => removeImage(i)}
+                      size={20}
+                      color="red"
+                      style={{ cursor: "pointer" }}
+                    />
+                  )}
+
+                  <input
+                    ref={(el) => {
+                      fileInputRefs.current[i] = el;
+                    }}
+                    id={`upload-${i}`}
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(e) => handleChange(e, i)}
+                  />
+                </ImgCard>
+              ))}
+            </ImgCardsWrapper>
+
+            <OneImgCard>
+              {lastImage ? <img src={lastImage} alt="" /> : null}
+            </OneImgCard>
+          </ImgCardAndOneCardWrapper>
+        </ImagesWrapper>
+      </TextImgWrapper>
+      <CheckButtonWrapper>
+        <CheckInputWrapper>
+          <input type="checkbox" />
+          <p>
+            Men tomonimdan yuborilgan malumot saytda ko'rsatilishiga roziman
+          </p>
+        </CheckInputWrapper>
+        <CheckInputWrapper>
+          <input type="checkbox" />
+          <p>Foydalanish shartlari bilan tanishdim</p>
+        </CheckInputWrapper>
+        <button onClick={handleClickSubmit}>Yuborish</button>
+      </CheckButtonWrapper>
+    </CreateApplicationWrapper>
   );
 };
 

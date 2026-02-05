@@ -4,7 +4,8 @@ export const LayoutWrapper = styled.div<{ isHome: boolean }>`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
   ${({ isHome }) =>
     isHome
       ? css`

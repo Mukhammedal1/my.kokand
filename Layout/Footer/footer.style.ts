@@ -6,8 +6,13 @@ export const FooterWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  img {
+  #mobilrasm {
     width: 45%;
+  }
+  @media (max-width: 576px) {
+    #mobilrasm {
+      display: none;
+    }
   }
 `;
 export const TextWrapper = styled.div<{ isHome: boolean }>`
@@ -47,6 +52,9 @@ export const TextWrapper = styled.div<{ isHome: boolean }>`
             font-size: 18px;
           }
         `}
+  @media (max-width:576px) {
+    width: 100%;
+  }
 `;
 export const GooglePlayWrapper = styled.div`
   display: flex;
