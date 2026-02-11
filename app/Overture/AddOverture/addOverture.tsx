@@ -133,8 +133,24 @@ const AddOverturePage = () => {
           nextEl: ".custom-next",
         }}
         loop={false}
-        slidesPerView={5}
         style={{ width: "100%", borderRadius: "15px", marginTop: "20px" }}
+        breakpoints={{
+          0: {
+            slidesPerView: 1,
+          },
+          350: {
+            slidesPerView: 2,
+          },
+          576: {
+            slidesPerView: 3,
+          },
+          768: {
+            slidesPerView: 4,
+          },
+          1024: {
+            slidesPerView: 5,
+          },
+        }}
       >
         <div className="custom-prev">
           <FiChevronLeft />

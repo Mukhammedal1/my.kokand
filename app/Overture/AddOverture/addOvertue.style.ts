@@ -63,6 +63,12 @@ export const TitleWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   margin: 15px 0;
+  @media (max-width: 576px) {
+    h1 {
+      font-size: 22px;
+      width: 80%;
+    }
+  }
 `;
 
 export const UrlAndXWrapper = styled.div`
@@ -88,6 +94,10 @@ export const TextImgWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  @media (max-width: 576px) {
+    flex-direction: column;
+    gap: 15px;
+  }
 `;
 
 export const TextWrapper = styled.div`
@@ -95,6 +105,9 @@ export const TextWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 25px;
+  @media (max-width: 576px) {
+    width: 100%;
+  }
 `;
 
 export const TextInputWrapper = styled.div`
@@ -123,7 +136,7 @@ export const TextInputWrapper = styled.div`
     font-size: 18px;
     resize: none;
   }
-  span{
+  span {
     color: red;
     font-size: 16px;
   }
@@ -137,6 +150,9 @@ export const ImagesWrapper = styled.div`
   p {
     font-size: 22px;
   }
+  @media (max-width: 576px) {
+    width: 100%;
+  }
 `;
 export const ImgCardsWrapper = styled.div`
   width: 50%;
@@ -149,7 +165,6 @@ export const ImgCard = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 90%;
-  /* height: 100px; */
   border: 1px solid gray;
   border-radius: 10px;
   padding: 8px 15px;
@@ -166,6 +181,12 @@ export const ImgCard = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  @media (max-width: 576px) {
+    img {
+      width: 60px;
+      height: 60px;
+    }
+  }
 `;
 export const OneImgCard = styled.div`
   width: 45%;
@@ -176,6 +197,9 @@ export const OneImgCard = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  @media (max-width: 576px) {
+    height: 380px;
   }
 `;
 export const ImgCardAndOneCardWrapper = styled.div`
@@ -198,6 +222,10 @@ export const CheckButtonWrapper = styled.div`
     font-size: 18px;
     cursor: pointer;
   }
+  @media (max-width:576px){
+    flex-direction: column;
+    gap: 15px;
+  }
 `;
 
 export const CheckInputWrapper = styled.div`
@@ -212,6 +240,9 @@ export const CheckInputWrapper = styled.div`
   }
   p {
     font-size: 18px;
+  }
+  @media (max-width:576px){
+    width: 100%;
   }
 `;
 

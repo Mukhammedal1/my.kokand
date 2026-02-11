@@ -23,6 +23,10 @@ export const FilterButtonWrapper = styled.div`
     padding: 20px 35px;
     cursor: pointer;
   }
+  @media (max-width:576px){
+    flex-direction: column;
+    gap: 15px;
+  }
 `;
 export const AllSelectWrapper = styled.div`
   width: 100%;
@@ -33,6 +37,10 @@ export const AllSelectWrapper = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
+  @media (max-width:576px){
+    flex-direction: column;
+    height: 480px;
+  }
 `;
 export const SelectTextWrapper = styled.div`
   display: flex;
@@ -77,6 +85,9 @@ export const SorovOvozWrapper = styled.div`
     background-color: #455cda;
     color: white;
     transform: scale(1.05);
+  }
+  @media (max-width:576px){
+    width: 80%;
   }
 `;
 // export const OvertureWrapper = styled.div``;

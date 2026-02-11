@@ -9,6 +9,12 @@ export const AppealsWrapper = styled.div`
     margin: 20px 0px;
     font-size: 40px;
   }
+  @media (max-width:576px){
+    h1{
+      font-size: 35px;
+      width: 100%;
+    }
+  }
 `;
 export const TitleIconWrapper = styled.div`
   display: flex;
@@ -70,6 +76,11 @@ export const TextImgWrapper = styled.div`
     height: 45%;
     object-fit: cover;
   }
+  @media (max-width:576px){
+    img{
+      display: none;
+    }
+  }
 `;
 export const TextButtonWrapper = styled.div`
   width: 55%;
@@ -77,6 +88,9 @@ export const TextButtonWrapper = styled.div`
   flex-direction: column;
   justify-content: space-around;
   gap: 15px;
+  @media (max-width:576px){
+    width: 100%;
+  }
 `;
 // export const AppealsWrapper=styled.div``
 // export const AppealsWrapper=styled.div``

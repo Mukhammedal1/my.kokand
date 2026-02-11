@@ -31,12 +31,19 @@ export const UrlWrapper = styled.div`
     font-size: 17px;
     color: gray;
   }
+  @media (max-width:576px){
+    width: 100%;
+  }
 `;
 
 export const TextImgWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  @media (max-width:576px){
+    flex-direction: column;
+    gap: 15px;
+  }
 `;
 
 export const TextWrapper = styled.div`
@@ -44,6 +51,10 @@ export const TextWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 25px;
+  @media (max-width: 576px) {
+    width: 100%;
+    gap: 20px;
+  }
 `;
 
 export const TextInputWrapper = styled.div`
@@ -72,6 +83,14 @@ export const TextInputWrapper = styled.div`
     font-size: 18px;
     resize: none;
   }
+  @media (max-width: 576px) {
+    textarea {
+      height: 150px;
+    }
+    p{
+      font-size: 18px;
+    }
+  }
 `;
 
 export const ImagesWrapper = styled.div`
@@ -81,6 +100,12 @@ export const ImagesWrapper = styled.div`
   width: 60%;
   p {
     font-size: 22px;
+  }
+  @media (max-width:576px){
+    width: 100%;
+    p{
+      font-size: 18px;
+    }
   }
 `;
 export const ImgCardsWrapper = styled.div`
@@ -111,6 +136,12 @@ export const ImgCard = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  @media (max-width: 576px) {
+    img {
+      width: 60px;
+      height: 60px;
+    }
+  }
 `;
 export const OneImgCard = styled.div`
   width: 45%;
@@ -121,6 +152,9 @@ export const OneImgCard = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  @media (max-width: 576px) {
+    height: 370px;
   }
 `;
 export const ImgCardAndOneCardWrapper = styled.div`
@@ -143,6 +177,10 @@ export const CheckButtonWrapper = styled.div`
     font-size: 18px;
     cursor: pointer;
   }
+  @media (max-width: 576px) {
+    flex-direction: column;
+    gap: 15px;
+  }
 `;
 
 export const CheckInputWrapper = styled.div`
@@ -157,6 +195,9 @@ export const CheckInputWrapper = styled.div`
   }
   p {
     font-size: 18px;
+  }
+  @media (max-width: 576px) {
+    width: 100%;
   }
 `;
 

@@ -59,12 +59,16 @@ export const HeaderWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  @media (max-width: 576px) {
+    flex-direction: column;
+  }
 `;
 export const TextWrapper = styled.div`
   width: 45%;
   display: flex;
   flex-direction: column;
   gap: 25px;
+  margin: 15px 0;
   h1 {
     color: #204d85;
   }
@@ -76,6 +80,9 @@ export const TextWrapper = styled.div`
     font-size: 45px;
     color: #d9e0fd;
     font-weight: 800;
+  }
+  @media (max-width: 576px) {
+    width: 90%;
   }
 `;
 
@@ -226,7 +233,7 @@ export const SlideWrapper = styled.div<{ $active: boolean }>`
   }
   p {
     font-size: 18px;
-    color: black;
+    color: ${(props) => (props.$active ? "white" : "black")};
   }
 `;
 export const ReasonsWrapper = styled.div`
@@ -243,6 +250,9 @@ export const ReasonsWrapper = styled.div`
     width: 50%;
     height: 50%;
     object-fit: contain;
+    @media (max-width: 576px) {
+      display: none;
+    }
   }
 `;
 export const ReasonTextWrapper = styled.div`
@@ -255,6 +265,9 @@ export const ReasonTextWrapper = styled.div`
   padding: 10px;
   h2 {
     padding: 10px;
+  }
+  @media (max-width: 576px) {
+    width: 100%;
   }
 `;
 export const TextsWrapper = styled.div`
@@ -298,6 +311,10 @@ export const StatistikWrapper = styled.div`
     backdrop-filter: blur(1px);
     z-index: 1;
   }
+  @media (max-width:576px){
+    flex-direction: column;
+    height: 800px;
+  }
 `;
 export const NumberTextWrapper = styled.div`
   position: relative;
@@ -308,7 +325,7 @@ export const NumberTextWrapper = styled.div`
   justify-content: center;
   gap: 20px;
   color: white;
-
+  margin: 10px 0;
   span {
     font-size: 50px;
     font-weight: bold;
@@ -324,6 +341,22 @@ export const NumberTextWrapper = styled.div`
   img {
     width: 100px;
     margin-bottom: 10px;
+  }
+  @media (max-width: 576px) {
+    gap: 10px;
+    span {
+      font-size: 25px;
+      font-weight: bold;
+      border-bottom: 2px solid blue;
+    }
+    img {
+      width: 80px;
+    }
+    p {
+      font-size: 20px;
+      opacity: 0.9;
+      font-weight: 700;
+    }
   }
 `;
 export const OfertaWrapper = styled.div`
